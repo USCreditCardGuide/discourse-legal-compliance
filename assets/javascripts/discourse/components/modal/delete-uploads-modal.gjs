@@ -19,6 +19,8 @@ export default class DeleteUploadsModal extends Component {
   @tracked loaded = false;
   @tracked deleting = false;
   @tracked purgeUrls = null;
+  @tracked hiddenWidelyUsed = 0;
+  @tracked maxUploadReferences = 0;
 
   constructor() {
     super(...arguments);
@@ -32,6 +34,8 @@ export default class DeleteUploadsModal extends Component {
   async fetchUploads() {
     try {
       const response = await ajax(this.url);
+      this.hiddenWidelyUsed = response.hidden_widely_used || 0;
+      this.maxUploadReferences = response.max_upload_references || 0;
       this.uploads = response.uploads.map((upload) => ({
         ...upload,
         shortSha1: this.shortenSha1(upload.sha1),
@@ -238,7 +242,16 @@ export default class DeleteUploadsModal extends Component {
             </tbody>
           </table>
         {{else if this.loaded}}
-          <p>{{i18n "legal_compliance.delete_uploads_modal.none"}}</p>
+          {{#unless this.hiddenWidelyUsed}}
+            <p>{{i18n "legal_compliance.delete_uploads_modal.none"}}</p>
+          {{/unless}}
+        {{/if}}
+        {{#if this.hiddenWidelyUsed}}
+          <p class="hidden-widely-used">{{i18n
+              "legal_compliance.delete_uploads_modal.hidden_widely_used"
+              count=this.hiddenWidelyUsed
+              max=this.maxUploadReferences
+            }}</p>
         {{/if}}
       </:body>
       <:footer>

@@ -20,6 +20,10 @@
     }
   }
 
+  .hidden-widely-used {
+    color: var(--primary-medium);
+  }
+
   textarea.purge-urls {
     width: 100%;
     font-family: "Courier New", Courier, monospace;

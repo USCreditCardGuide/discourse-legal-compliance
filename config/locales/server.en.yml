@@ -1,3 +1,4 @@
 en:
   site_settings:
     discourse_legal_compliance_enabled: "Enable Legal Compliance plugin."
+    legal_compliance_max_upload_references: "Delete Uploads hides, and refuses to delete, uploads referenced in more than this many places across the site. 0 means no limit."

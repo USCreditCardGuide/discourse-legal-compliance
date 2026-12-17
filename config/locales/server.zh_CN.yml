@@ -1,0 +1,4 @@
+zh_CN:
+  site_settings:
+    discourse_legal_compliance_enabled: "启用 Legal Compliance 插件。"
+    legal_compliance_max_upload_references: "全站引用次数超过这个数的上传文件，「删除上传文件」不列出也不允许删除。0 表示不限制。"

@@ -6,6 +6,9 @@ en:
         title: "Delete Uploads from Post"
         success: "Uploads successfully deleted."
         none: "This post does not link to any uploads, now or in its edit history."
+        hidden_widely_used:
+          one: "%{count} upload used in more than %{max} places across the site is hidden and cannot be deleted here."
+          other: "%{count} uploads used in more than %{max} places across the site are hidden and cannot be deleted here."
         missing: "(already deleted)"
         source:
           current: "Current version"

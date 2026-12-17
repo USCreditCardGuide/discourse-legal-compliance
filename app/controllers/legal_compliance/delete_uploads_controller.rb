@@ -14,7 +14,12 @@ module LegalCompliance
     OTHER_POSTS_SAMPLE = 5
 
     def index
-      render json: { uploads: candidates.map { |candidate| serialize(candidate) } }
+      rows = candidates.map { |candidate| serialize(candidate) }
+      render json: {
+               uploads: rows,
+               hidden_widely_used: @hidden_widely_used,
+               max_upload_references: max_references,
+             }
     end
 
     def destroy
@@ -91,6 +96,12 @@ module LegalCompliance
               .or(Upload.by_users.where(sha1: current_sha1s | history_sha1s))
               .order(:id)
               .to_a
+          # Never offer uploads used all over the site, such as shared reaction images.
+          known = uploads.map(&:sha1)
+          total_counts = total_reference_counts(uploads.map(&:id))
+          widely_used, uploads = uploads.partition { |upload| widely_used?(total_counts[upload.id]) }
+          @hidden_widely_used = widely_used.size
+
           other_counts = other_reference_counts(uploads.map(&:id))
           other_posts = other_post_ids(uploads.map(&:id))
 
@@ -109,7 +120,6 @@ module LegalCompliance
 
           # Files that are already gone from the database (for example removed by the
           # orphan upload cleanup) can still be cached by a CDN, so list them too.
-          known = uploads.map(&:sha1)
           missing =
             ((current_sha1s | history_sha1s) - known).map do |sha1|
               {
@@ -152,6 +162,19 @@ module LegalCompliance
 
     def others_scope(upload_ids)
       UploadReference.where(upload_id: upload_ids).where.not(target_type: "Post", target_id: @post.id)
+    end
+
+    def max_references
+      SiteSetting.legal_compliance_max_upload_references
+    end
+
+    def widely_used?(total)
+      max_references > 0 && total.to_i > max_references
+    end
+
+    def total_reference_counts(upload_ids)
+      return {} if upload_ids.empty?
+      UploadReference.where(upload_id: upload_ids).group(:upload_id).count
     end
 
     def other_reference_counts(upload_ids)

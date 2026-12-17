@@ -176,4 +176,65 @@ RSpec.describe LegalCompliance::DeleteUploadsController do
       expect(response.status).to eq(400)
     end
   end
+
+  describe "widely used uploads" do
+    before { sign_in(admin) }
+
+    def add_references(upload, count, offset)
+      now = Time.zone.now
+      UploadReference.insert_all(
+        count.times.map do |i|
+          {
+            upload_id: upload.id,
+            target_type: "Post",
+            target_id: 2_000_000_000 + offset + i,
+            created_at: now,
+            updated_at: now,
+          }
+        end,
+      )
+    end
+
+    def listed_sha1s
+      get "/legal_compliance/delete_uploads/#{post.id}.json"
+      expect(response.status).to eq(200)
+      uploads_json.pluck("sha1")
+    end
+
+    it "hides uploads referenced in more than 100 places by default" do
+      expect(SiteSetting.legal_compliance_max_upload_references).to eq(100)
+
+      add_references(history_upload, 100, 0)
+      expect(listed_sha1s).to include(history_upload.sha1)
+      expect(response.parsed_body["hidden_widely_used"]).to eq(0)
+
+      add_references(history_upload, 1, 100)
+      expect(listed_sha1s).not_to include(history_upload.sha1)
+      expect(response.parsed_body["hidden_widely_used"]).to eq(1)
+      expect(response.parsed_body["max_upload_references"]).to eq(100)
+    end
+
+    it "refuses to delete a hidden upload even with confirmation" do
+      SiteSetting.legal_compliance_max_upload_references = 1
+
+      expect(listed_sha1s).to include(current_upload.sha1)
+      expect(listed_sha1s).not_to include(shared_upload.sha1)
+
+      delete "/legal_compliance/delete_uploads/#{post.id}.json",
+             params: {
+               upload_ids: [shared_upload.id],
+               confirm_shared: true,
+             }
+
+      expect(response.status).to eq(400)
+      expect(Upload.exists?(shared_upload.id)).to eq(true)
+      expect(UserHistory.where(custom_type: "delete_upload")).to be_empty
+    end
+
+    it "has no limit when the setting is 0" do
+      SiteSetting.legal_compliance_max_upload_references = 0
+      add_references(history_upload, 150, 0)
+      expect(listed_sha1s).to include(history_upload.sha1)
+    end
+  end
 end

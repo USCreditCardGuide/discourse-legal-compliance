@@ -6,6 +6,8 @@ zh_CN:
         title: "删除帖子里的上传文件"
         success: "上传文件已删除。"
         none: "这个帖子的当前版本和编辑历史里都没有上传文件。"
+        hidden_widely_used:
+          other: "另有 %{count} 个文件全站引用超过 %{max} 次，为防误删不在这里显示，也不能在这里删除。"
         missing: "（已删除）"
         source:
           current: "当前版本"

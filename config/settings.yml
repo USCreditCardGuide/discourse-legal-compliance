@@ -2,3 +2,7 @@ plugins:
   discourse_legal_compliance_enabled:
     default: true
     client: true
+  legal_compliance_max_upload_references:
+    default: 100
+    min: 0
+    max: 100000000
