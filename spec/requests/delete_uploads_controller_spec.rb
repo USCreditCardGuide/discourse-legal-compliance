@@ -122,7 +122,8 @@ RSpec.describe LegalCompliance::DeleteUploadsController do
       log = UserHistory.where(custom_type: "delete_upload").last
       expect(log.acting_user_id).to eq(admin.id)
       expect(log.details).to include("upload_id: #{history_upload.id}")
-      expect(log.details).to include("post_id: #{post.id}")
+      # post_id is a StaffActionLogger base attribute, stored in its own column.
+      expect(log.post_id).to eq(post.id)
     end
 
     it "deletes a current upload and its references" do
