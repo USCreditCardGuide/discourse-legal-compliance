@@ -1,0 +1,17 @@
+name: Discourse Plugin
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      # The Discourse version uscardforum.com runs. Bump it together with the forum.
+      core_ref: v2026.11.0
+      skip_linting: true
+      skip_annotations: true

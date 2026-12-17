@@ -1,0 +1,36 @@
+zh_CN:
+  js:
+    legal_compliance:
+      delete_uploads_button: "删除上传文件…"
+      delete_uploads_modal:
+        title: "删除帖子里的上传文件"
+        success: "上传文件已删除。"
+        none: "这个帖子的当前版本和编辑历史里都没有上传文件。"
+        missing: "（已删除）"
+        source:
+          current: "当前版本"
+          history: "仅编辑历史"
+        table:
+          filename: "原始文件名"
+          sha1: "SHA1"
+          source: "出现在"
+          other_references: "其他引用"
+          url: "链接"
+          view: "查看"
+        shared:
+          title: "这些文件在别处也有引用"
+          line:
+            other: "%{filename} 还被其他 %{count} 处引用。"
+          warning: "删除后，这些地方的图片都会失效。"
+          confirm: "仍然删除"
+        purge:
+          intro: "已删除。CDN 缓存清除之前，下面这些地址可能还能打开："
+        confirm_button:
+          label: "删除选中的文件"
+        cancel_button:
+          label: "取消"
+    admin:
+      logs:
+        staff_actions:
+          actions:
+            delete_upload: "删除上传文件"

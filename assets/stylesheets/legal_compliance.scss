@@ -1,11 +1,28 @@
-.delete-uploads-modal .uploads-table {
-  width: 100%;
-  tbody td {
-    padding: .5em;
+.delete-uploads-modal {
+  .uploads-table {
+    width: 100%;
+    tbody td {
+      padding: 0.5em;
 
-    &.pre {
-      font-family:'Courier New', Courier, monospace;
-      font-size: 0.9em;
+      &.pre {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.9em;
+      }
+
+      &.shared-upload {
+        color: var(--danger);
+        font-weight: bold;
+      }
     }
+
+    tr.missing-upload td {
+      color: var(--primary-medium);
+    }
+  }
+
+  textarea.purge-urls {
+    width: 100%;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85em;
   }
 }

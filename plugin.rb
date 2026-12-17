@@ -2,7 +2,7 @@
 
 # name: discourse-legal-compliance
 # about: Provides functions needed to be GDPR/CCPA/DMCA/OSA
-# version: 1.0.3
+# version: 1.1.0
 # authors: Communiteq
 # url: https://github.com/communiteq/discourse-legal-compliance
 

@@ -5,11 +5,27 @@ en:
       delete_uploads_modal:
         title: "Delete Uploads from Post"
         success: "Uploads successfully deleted."
+        none: "This post does not link to any uploads, now or in its edit history."
+        missing: "(already deleted)"
+        source:
+          current: "Current version"
+          history: "Edit history only"
         table:
           filename: "Original Filename"
           sha1: "SHA1"
+          source: "Found in"
+          other_references: "Used elsewhere"
           url: "URL"
           view: "View"
+        shared:
+          title: "These uploads are used elsewhere"
+          line:
+            one: "%{filename} is also used in %{count} other place."
+            other: "%{filename} is also used in %{count} other places."
+          warning: "Deleting them breaks the image in every one of those places."
+          confirm: "Delete anyway"
+        purge:
+          intro: "Deleted. CDN caches may still serve these files until they are purged:"
         confirm_button:
           label: "Delete Selected Uploads"
         cancel_button:
@@ -19,4 +35,3 @@ en:
         staff_actions:
           actions:
             delete_upload: "delete upload"
-
